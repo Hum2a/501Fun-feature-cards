@@ -9,17 +9,36 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   resolve: {
     alias: {
-      '@src': resolve(__dirname, 'src'),
+      '@src': resolve(import.meta.dirname, 'src'),
     },
   },
   test: {
+    // Benchmark files (`vitest bench`) inherit this environment. Unit and
+    // contract projects below override it for their own includes.
     environment: 'happy-dom',
-    include: [
-      'tests/unit/**/*.test.ts',
-      'tests/unit/**/*.test.tsx',
-      'tests/contracts/**/*.test.ts',
+    projects: [
+      {
+        test: {
+          name: 'unit',
+          environment: 'happy-dom',
+          include: ['tests/unit/**/*.test.ts', 'tests/unit/**/*.test.tsx'],
+          benchmark: {
+            include: ['tests/bench/**/*.bench.ts'],
+          },
+        },
+      },
+      {
+        test: {
+          name: 'contracts',
+          environment: 'node',
+          include: ['tests/contracts/**/*.test.ts'],
+          // Benchmarks need a DOM. Keep them on the happy-dom project only.
+          benchmark: {
+            include: [],
+          },
+        },
+      },
     ],
-    environmentMatchGlobs: [['tests/contracts/**', 'node']],
     coverage: {
       provider: 'v8',
       include: ['src/**/*.ts'],

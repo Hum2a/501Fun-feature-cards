@@ -25,7 +25,7 @@ function load(name: string): unknown {
 const server = setupServer();
 
 describe('adapter contract tests (MSW)', () => {
-  beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+  beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
   afterAll(() => server.close());
 
   for (const [adapterName, fixture] of [

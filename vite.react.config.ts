@@ -15,7 +15,7 @@ const BANNER = `/*!
 export default defineConfig({
   build: {
     lib: {
-      entry: resolve(__dirname, 'src/react/index.tsx'),
+      entry: resolve(import.meta.dirname, 'src/react/index.tsx'),
       name: 'FeatureCardsReact',
       formats: ['es'],
       fileName: () => 'react.js',

@@ -25,7 +25,7 @@ A reusable `**<feature-cards>` Web Component** replaces those image cards with *
 | Responsive                         | CSS **container queries** and auto-fit grid — layout follows the component width, not the viewport                                         |
 | CMS-agnostic                       | Canonical JSON schema + adapters for generic JSON, WordPress, Contentful, and Sanity                                                       |
 | Minimal CMS adjustment             | Drop in a script tag and pass JSON inline, via `src`, or from CMS fields                                                                   |
-| Vanilla HTML, CSS, JS              | Shipped bundle uses native APIs only: Custom Elements, Shadow DOM, constructable stylesheets — **no framework runtime** (~25 KiB gzip ESM) |
+| Vanilla HTML, CSS, JS              | Shipped bundle uses native APIs only: Custom Elements, Shadow DOM, constructable stylesheets — **no framework runtime** (~35 KiB gzip ESM) |
 
 
 The **501 stat layout** maps directly to the brief’s card fields:

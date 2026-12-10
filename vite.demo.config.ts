@@ -10,19 +10,19 @@ import { resolve } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, resolve(__dirname), '');
+  const env = loadEnv(mode, resolve(import.meta.dirname), '');
   const port = Number.parseInt(env.VITE_DEV_PORT ?? '5173', 10);
 
   return {
-    root: resolve(__dirname, 'demo'),
-    envDir: resolve(__dirname),
+    root: resolve(import.meta.dirname, 'demo'),
+    envDir: resolve(import.meta.dirname),
     resolve: {
       alias: {
-        '@src': resolve(__dirname, 'src'),
+        '@src': resolve(import.meta.dirname, 'src'),
       },
     },
     build: {
-      outDir: resolve(__dirname, 'dist/demo'),
+      outDir: resolve(import.meta.dirname, 'dist/demo'),
       emptyOutDir: true,
     },
     server: {

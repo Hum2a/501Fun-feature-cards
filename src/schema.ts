@@ -155,8 +155,7 @@ export interface ValidationIssue {
 
 /** Discriminated result type: typed data on success, issue list on failure. */
 export type ParseResult =
-  | { ok: true; data: FeatureCardsData }
-  | { ok: false; issues: ValidationIssue[] };
+  { ok: true; data: FeatureCardsData } | { ok: false; issues: ValidationIssue[] };
 
 /**
  * Validate unknown input against the canonical schema.

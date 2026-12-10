@@ -17,7 +17,7 @@
 One **accessible, responsive, CMS-agnostic Web Component** that replaces hard-coded
 feature-card images. Native browser APIs — Shadow DOM, container queries,
 constructable stylesheets — authored in strict TypeScript, shipped as
-zero-framework vanilla JS (~25 KiB gzip).
+zero-framework vanilla JS (~35 KiB gzip).
 
 ![Three themed feature cards rendered by the component](tests/visual/cards.spec.ts-snapshots/inline-cards-large-chromium-win32.png)
 
