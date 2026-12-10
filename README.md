@@ -5,7 +5,7 @@
 [![CI](https://github.com/Hum2a/feature-cards/actions/workflows/ci.yml/badge.svg)](https://github.com/Hum2a/feature-cards/actions/workflows/ci.yml)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](LICENSE)
 [![npm version](https://img.shields.io/npm/v/@techystuff/feature-cards.svg)](https://www.npmjs.com/package/@techystuff/feature-cards)
-[![Bundle size](https://img.shields.io/badge/ESM%20gzip-~25%20KiB-brightgreen.svg)](scripts/size.mjs)
+[![Bundle size](https://img.shields.io/badge/ESM%20gzip-~35%20KiB-brightgreen.svg)](scripts/size.mjs)
 
 **Package version:** `1.1.1`
 [![Live demo](https://img.shields.io/badge/demo-501fun.humza--butt.space-2563eb.svg)](https://501fun.humza-butt.space)

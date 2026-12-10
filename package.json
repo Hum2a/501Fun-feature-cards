@@ -63,7 +63,7 @@
     "provenance": true
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "scripts": {
     "dev": "vite --config vite.demo.config.ts",
