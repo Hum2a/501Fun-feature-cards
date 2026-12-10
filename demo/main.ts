@@ -151,8 +151,7 @@ function wireSchemaPlayground(): void {
   const textarea = document.querySelector<HTMLTextAreaElement>('#schema-input');
   const output = document.querySelector<HTMLElement>('#schema-validation');
   const instance = document.querySelector<HTMLElement>('#schema-instance') as
-    | (HTMLElement & { data?: unknown })
-    | null;
+    (HTMLElement & { data?: unknown }) | null;
 
   if (!textarea || !output || !instance) {
     return;

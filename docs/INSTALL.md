@@ -17,7 +17,7 @@ org setup, see **[NPM-PUBLISH.md](NPM-PUBLISH.md)** (maintainers only).
 
 The package ships a **Web Component** — a custom element `<feature-cards>` — that
 renders accessible stat and marketing cards from JSON. The core bundle is vanilla
-JavaScript (~25 KiB gzip). No React or Vue is required unless you choose the
+JavaScript (~35 KiB gzip). No React or Vue is required unless you choose the
 optional React wrapper.
 
 ### Included in the tarball

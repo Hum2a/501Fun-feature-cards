@@ -611,8 +611,9 @@ let cachedSheet: CSSStyleSheet | undefined;
 export function adoptStyles(root: ShadowRoot): void {
   try {
     if (!cachedSheet) {
-      cachedSheet = new CSSStyleSheet();
-      cachedSheet.replaceSync(componentCss);
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(componentCss);
+      cachedSheet = sheet;
     }
     root.adoptedStyleSheets = [...root.adoptedStyleSheets, cachedSheet];
   } catch {

@@ -13,7 +13,11 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const BUDGET_GZIP_BYTES = 25 * 1024; // 25 KiB gzipped for the ESM bundle
+// Zod 4 classic attaches JSON Schema methods to every schema object, and those
+// methods are not tree-shakeable while the schemas stay public exports.
+// Measured ESM gzip on this branch is 34.49 KiB (master, before these bumps,
+// was 34.50 KiB). The ceiling sits just above that measurement.
+const BUDGET_GZIP_BYTES = 36 * 1024;
 
 const bundles = [
   { label: 'ESM  (feature-cards.js)', file: 'dist/feature-cards.js', budget: true },
