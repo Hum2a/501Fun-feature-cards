@@ -256,8 +256,12 @@ echo "Checking for existing tags..."
 EXISTING_REMOTE=$(git ls-remote origin "refs/tags/${NEW_TAG}" 2>/dev/null || true)
 EXISTING_LOCAL=$(git tag -l "$NEW_TAG")
 
-# Delete existing tags if found
+# Delete existing tags if found. CI must not rewrite tags.
 if [[ -n "$EXISTING_REMOTE" || -n "$EXISTING_LOCAL" ]]; then
+  if [[ "${RELEASE_NO_PUSH:-}" == "1" ]]; then
+    echo "Error: Tag $NEW_TAG already exists. Refusing to delete or overwrite it."
+    exit 1
+  fi
   echo "Tag $NEW_TAG already exists - deleting old version"
 
   # Delete remote tag
@@ -679,14 +683,23 @@ if ! git diff --cached --quiet; then
     echo "Committing package.json and version pins for ${VERSION_SEMVER}..."
   fi
   git commit -m "$COMMIT_MSG" >/dev/null 2>&1
-  git push origin HEAD >/dev/null 2>&1 || true
+  if [[ "${RELEASE_NO_PUSH:-}" == "1" ]]; then
+    echo "RELEASE_NO_PUSH=1 — version commit left local (not pushed)."
+  else
+    git push origin HEAD >/dev/null 2>&1 || true
+  fi
 else
   echo "No file changes to commit (version files and CHANGELOG already match)"
 fi
 
 # Create and push new tag
 echo "Creating new tag: $NEW_TAG"
-git tag -a "$NEW_TAG" -m "Release ${NEW_TAG}" && git push origin "$NEW_TAG"
+git tag -a "$NEW_TAG" -m "Release ${NEW_TAG}"
+if [[ "${RELEASE_NO_PUSH:-}" == "1" ]]; then
+  echo "RELEASE_NO_PUSH=1 — tag ${NEW_TAG} created locally (not pushed)."
+else
+  git push origin "$NEW_TAG"
+fi
 
 if [[ $? -eq 0 ]]; then
   echo "Successfully created release tag: $NEW_TAG"

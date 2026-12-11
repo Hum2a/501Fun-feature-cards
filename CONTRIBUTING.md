@@ -123,19 +123,17 @@ Reviewers check:
 
 Full playbook: [docs/RELEASE.md](docs/RELEASE.md).
 
+**Actions → Publish npm package → Run workflow** on `master`. Choose `patch`, `minor`, or `major`. The workflow publishes `@techystuff/feature-cards`, pushes the version commit and tag, and opens the GitHub Release.
+
+One-time setup on npmjs.com: package **Settings → Trusted publisher → GitHub Actions**, owner `Hum2a`, repository `feature-cards`, workflow filename `publish-npm.yml`. A repository secret `NPM_TOKEN` is the fallback.
+
+Local bump (does not publish unless you pass `--publish`):
+
 ```sh
 npm run release:current
 npm run release -- --patch    # or --minor / --major
 npm run release -- --patch --publish
 ```
-
-Before tagging:
-
-1. `npm run build:lib` + `npm run cem:check`
-2. `npm run sri` — update cookbook if IIFE changed
-3. `npm run check`
-
-Stable `v*.*.*` tags → npm publish via `publish-npm.yml` (trusted publishing or `NPM_TOKEN`).
 
 ## Documentation contributions
 

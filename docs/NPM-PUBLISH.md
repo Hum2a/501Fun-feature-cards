@@ -56,18 +56,22 @@ The workflow publishes to both on every stable tag.
    - **Workflow filename:** `publish-npm.yml` (exact name, including `.yml`)
 4. Save. Optionally set **Publishing access** → *Require 2FA and disallow tokens* after verifying CI works.
 
-### Step 2 — Push a release tag (or re-run workflow)
+### Step 2 — Run the publish workflow
 
-Pushing a stable tag (`v1.1.1`) runs [`.github/workflows/publish-npm.yml`](../.github/workflows/publish-npm.yml), which:
+**Actions → Publish npm package → Run workflow** on `master`. Choose `patch`, `minor`, or `major`.
 
+[`.github/workflows/publish-npm.yml`](../.github/workflows/publish-npm.yml) then:
+
+- Bumps the version (changelog + doc pins) and checks the version is not already on npm
 - Publishes `@techystuff/feature-cards` to npm with provenance
+- Pushes the version commit and tag to `master` and opens a GitHub Release
 - Publishes `@hum2a/feature-cards` to GitHub Packages (populates repo sidebar)
 
-```sh
-npm run release:patch   # bump, commit, tag, push → CI publishes both
-```
+Set **dry run** to exercise build, test, and the bump without publishing or pushing.
 
-**Re-publish v1.1.1 now:** Actions → **Publish npm package** → Run workflow → tag `v1.1.1`
+```sh
+npm run release:patch   # local bump + tag + push only; does not publish
+```
 
 GitHub Packages appears in the sidebar within a few minutes. npm provenance shows on npmjs.com (green checkmark).
 

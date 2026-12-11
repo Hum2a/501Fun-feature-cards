@@ -381,14 +381,23 @@ Full matrix: **[docs/TESTING.md](docs/TESTING.md)**
 
 ## Releasing
 
-```sh
-npm run release:current
-npm run release:patch              # bump + changelog + tag
-npm run release:minor              # 1.0.x → 1.1.0
-npm run release:patch -- --publish # tag + npm publish (use --otp= for 2FA)
-```
+Cut `@techystuff/feature-cards` from GitHub (maintainers only):
 
-Playbook: **[docs/RELEASE.md](docs/RELEASE.md)** · Stable `v*.*.*` tags publish to npm via [`publish-npm.yml`](.github/workflows/publish-npm.yml) (trusted publishing or `NPM_TOKEN`).
+1. Open **Actions → Publish npm package → Run workflow** on `master`.
+2. Pick **bump**: `patch` (default), `minor`, or `major`.
+3. Leave **dry run** off to publish. Turn it on to build, test, and bump without publishing or pushing.
+
+The workflow bumps the version, publishes to npm with provenance, pushes the version commit and tag to `master`, and opens a GitHub Release. This repository’s default branch is `master`.
+
+**One-time npm trusted publisher** (package **Settings → Trusted publisher → GitHub Actions**):
+
+| Field | Value |
+| --- | --- |
+| Owner | `Hum2a` |
+| Repository | `feature-cards` |
+| Workflow filename | `publish-npm.yml` |
+
+If that publisher is not set yet, a repository secret named `NPM_TOKEN` is used instead. Playbook: **[docs/RELEASE.md](docs/RELEASE.md)**.
 
 ## Deployment
 

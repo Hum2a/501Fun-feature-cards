@@ -6,10 +6,10 @@ How git branches map to CI, previews, production deploys, and npm releases.
 
 | Branch | Role | Deploys | npm publish |
 | --- | --- | --- | --- |
-| **`master`** | Production source of truth | Pages + Worker on merge | Tags only (`v*.*.*`) |
+| **`master`** | Production source of truth | Pages + Worker on merge | On demand (`publish-npm.yml`) |
 | **`main`** | Optional alias | Same CI as `master` if present | — |
 | **Feature branches** | Short-lived work | PR preview (`*.pages.dev`) | Never |
-| **Tags `v*.*.*`** | Released versions | Does not auto-deploy demo | Yes (`publish-npm.yml`) |
+| **Tags `v*.*.*`** | Released versions | Does not auto-deploy demo | Created by the publish workflow |
 
 Production branch name is configured in [`config/site.json`](../config/site.json)
 (`productionBranch`, currently **`master`**).
@@ -57,7 +57,7 @@ These are **independent** pipelines:
 | Action | Triggers | Result |
 | --- | --- | --- |
 | Merge to `master` | Push | Demo + Worker production deploy |
-| Push tag `v1.2.0` | Tag push | npm publish + GitHub Release |
+| Actions → Publish npm package | `workflow_dispatch` on `master` | Version bump, npm publish, tag, GitHub Release |
 
 Release commits (version bump, changelog) should land on `master` before tagging.
 See [RELEASE.md](RELEASE.md).

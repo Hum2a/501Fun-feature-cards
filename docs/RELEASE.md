@@ -35,6 +35,12 @@ Before tagging:
 3. **Version pins** — `npm run release:patch|minor|major` updates `package.json` and all doc pins automatically (`scripts/sync-version-pins.mjs`); run `npm run sri` if the IIFE hash changed
 4. **Visual baselines** — updated if markup changed (`tests/visual/`)
 
+## Cut a release from Actions
+
+**Actions → Publish npm package → Run workflow** on `master`. Choose `patch`, `minor`, or `major`. Optional **dry run** builds and tests without publishing or pushing.
+
+That workflow ([`publish-npm.yml`](../.github/workflows/publish-npm.yml)) bumps the version, publishes `@techystuff/feature-cards` with provenance, pushes the commit and tag to `master`, and opens the GitHub Release. Trusted publisher: owner `Hum2a`, repository `feature-cards`, workflow `publish-npm.yml`.
+
 ## Release commands
 
 Uses `scripts/run-release.mjs` (Node) wrapping version bump logic:
@@ -88,13 +94,15 @@ npm run release:package -- --allow-prerelease   # manual npm pre-release
 
 ## Automated CI publish
 
-Pushing a stable **`v*.*.*`** tag triggers [`.github/workflows/publish-npm.yml`](../.github/workflows/publish-npm.yml) when
-npm **trusted publishing** or **`NPM_TOKEN`** is configured:
+**Actions → Publish npm package** ([`publish-npm.yml`](../.github/workflows/publish-npm.yml)) is `workflow_dispatch` only. It does not run on tag push. It needs npm **trusted publishing** or **`NPM_TOKEN`**:
 
-1. Verify tag ↔ `package.json` ↔ `repository.url`
-2. Publish `@techystuff/feature-cards` to npm with provenance
-3. Publish `@hum2a/feature-cards` to GitHub Packages (repo sidebar)
-4. [`.github/workflows/release.yml`](../.github/workflows/release.yml) creates the GitHub Release
+1. Build, lint, and test on a clean `master` checkout
+2. Bump the version and fail if that version is already on npm
+3. Publish `@techystuff/feature-cards` to npm with provenance
+4. Push the version commit and tag to `master` and open the GitHub Release
+5. Publish `@hum2a/feature-cards` to GitHub Packages (repo sidebar)
+
+[`.github/workflows/release.yml`](../.github/workflows/release.yml) only opens GitHub pre-releases for tags that contain a hyphen.
 
 **Recommended:** npm trusted publisher → workflow `publish-npm.yml` (no long-lived token).  
 **Fallback:** GitHub secret **`NPM_TOKEN`** (granular publish token).
