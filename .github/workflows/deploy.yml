@@ -76,11 +76,14 @@ jobs:
         run: |
           set -euo pipefail
           ORIGIN="${{ steps.site.outputs.origin }}"
-          CMS="${{ steps.site.outputs.cms }}"
+          # workers.dev avoids Cloudflare Bot Fight Mode 403s on the custom CMS domain.
+          CMS="https://feature-cards-cms.humzab.workers.dev/api/cards"
           echo "Validating CMS JSON at ${CMS}"
           node scripts/validate-cms-json.mjs "${CMS}"
-          echo "Canary verify ${ORIGIN}"
-          npm run canary:verify -- "${ORIGIN}" || npm run canary:verify -- "https://feature-cards.pages.dev"
+          echo "Canary verify ${ORIGIN} (non-blocking; Bot Fight Mode may 403 runners)"
+          npm run canary:verify -- "${ORIGIN}" || echo "::warning::canary verify failed for ${ORIGIN}"
+          echo "Canary verify https://feature-cards.pages.dev"
+          npm run canary:verify -- "https://feature-cards.pages.dev"
 
       - name: Comment deployment URL on PR
         if: github.event_name == 'pull_request'
