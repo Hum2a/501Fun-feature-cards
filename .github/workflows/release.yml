@@ -1,4 +1,6 @@
-# GitHub Releases for version tags (npm publish is in publish-npm.yml).
+# GitHub pre-releases for tags that are not stable semver (vX.Y.Z-name).
+# Stable releases are created by publish-npm.yml when Humza cuts a version,
+# so this workflow does not also open a Release for vX.Y.Z tags.
 
 name: Release
 
@@ -12,24 +14,6 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  github-release:
-    name: Create GitHub Release
-    runs-on: ubuntu-latest
-    if: ${{ !contains(github.ref_name, '-') }}
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: ${{ github.ref_name }}
-          name: ${{ github.ref_name }}
-          generate_release_notes: true
-
   prerelease-tag:
     name: Pre-release tag only
     runs-on: ubuntu-latest
