@@ -43,6 +43,11 @@ jobs:
         run: npm run build
 
       - name: Deploy demo to Cloudflare Pages
+        # Pull requests from forks and Dependabot build above without deploy credentials.
+        if: >-
+          github.event_name != 'pull_request' ||
+          (github.event.pull_request.head.repo.full_name == github.repository &&
+           github.event.pull_request.user.login != 'dependabot[bot]')
         id: pages
         uses: cloudflare/wrangler-action@v4
         with:
@@ -86,7 +91,7 @@ jobs:
           npm run canary:verify -- "https://feature-cards.pages.dev"
 
       - name: Comment deployment URL on PR
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && steps.pages.outcome == 'success'
         uses: actions/github-script@v9
         with:
           script: |
